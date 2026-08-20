@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  PLAYER 1001 — unofficial fan-made concept by Om Singhal
+  Not affiliated with MrBeast / Beast Industries in any way.
+
+  You were told to read the source, so: hi, engineering team 👋
+  One HTML file, one stylesheet, one vanilla-JS state machine.
+  0 frameworks · 0 external requests · works from file://
+  ═══════════════════════════════════════════════════════════════
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYER 1001 — you're in the video now (unofficial fan concept)</title>
+<meta name="description" content="A concept by Om Singhal: every MrBeast-scale premiere becomes a game you're actually in. Play from your couch, climb the ladder, get cast in the real video.">
+<meta property="og:title" content="PLAYER 1001 — 1,000 contestants on set. You're #1,001. (unofficial fan concept)">
+<meta property="og:description" content="Unofficial fan concept: the world's largest open audition, running inside the world's biggest show. Built by Om Singhal.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<!-- og.png (1200x630) ships next to this file. If you host somewhere other than
+     GitHub Pages, update the two URLs below. -->
+<meta property="og:url" content="https://om-singhai.github.io/player-1001/">
+<meta property="og:image" content="https://om-singhai.github.io/player-1001/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://om-singhai.github.io/player-1001/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚡%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ════════════════ HERO · HOLD TO STAY IN ════════════════ -->
+<header class="hero" id="hero">
+  <div class="hero-top">
+    <span class="chip">UNOFFICIAL FAN CONCEPT · BUILT BY OM SINGHAL</span>
+    <span class="chip chip-live"><span class="live-dot"></span>SIMULATED LIVE</span>
+  </div>
+
+  <h1 class="wordmark thumb">PLAYER&nbsp;<span class="wordmark-num">1001</span></h1>
+  <p class="tagline">1,000 contestants on set. <strong>You're&nbsp;#1,001</strong> — competing from your couch.</p>
+  <p class="welcome-back mono" id="welcomeBack" hidden></p>
+
+  <div class="hold-demo" id="holdDemo">
+    <div class="hold-stage">
+      <div class="hold-stats">
+        <div class="stat">
+          <span class="stat-label">PLAYERS STILL HOLDING</span>
+          <span class="odometer big-odo" id="holdOdo" aria-live="off"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">YOUR TIME</span>
+          <span class="mono stat-num" id="holdTimer">0:00.0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">GRIT</span>
+          <span class="mono stat-num grit" id="gritScore">0</span>
+        </div>
+      </div>
+
+      <button class="hold-btn" id="holdBtn" aria-describedby="holdHint">
+        <span class="hold-btn-top">HOLD</span>
+        <span class="hold-btn-sub">TO STAY IN THE GAME</span>
+      </button>
+      <p class="hold-hint" id="holdHint">Hold the button — or hold <kbd>SPACE</kbd>. Survive 60 seconds. Don't take the money.</p>
+    </div>
+
+    <aside class="cam-wall" id="camWall" aria-hidden="true"></aside>
+
+    <!-- buyout temptation -->
+    <div class="temptation" id="temptation" role="status" aria-live="assertive" hidden>
+      <p class="tempt-kicker">BUYOUT OFFER</p>
+      <p class="tempt-amount mono" id="temptAmount">$500</p>
+      <p class="tempt-copy">Release <em>right now</em> and it's yours.<br>Hold on and it feeds the pot.</p>
+      <p class="tempt-count mono" id="temptCount">3</p>
+    </div>
+
+    <!-- run result -->
+    <div class="result-card" id="resultCard" role="alertdialog" aria-labelledby="resultTitle" aria-describedby="resultBody" tabindex="-1" hidden>
+      <p class="result-title" id="resultTitle">ELIMINATED</p>
+      <p class="result-body" id="resultBody"></p>
+      <p class="result-grit mono" id="resultGrit"></p>
+      <button class="btn-primary" id="retryBtn">RUN IT BACK</button>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+  <a class="scroll-cue" href="#cast">SEE HOW YOU GET CAST <span class="cue-arrow">↓</span></a>
+</header>
+
+<div class="bolt-divider" aria-hidden="true"><svg viewBox="0 0 60 90"><path d="M38 2 14 50h14L22 88 48 36H32z"/></svg></div>
+
+<!-- ════════════════ FROM COUCH TO CAST ════════════════ -->
+<section class="section" id="cast">
+  <p class="kicker">FROM COUCH TO CAST</p>
+  <h2 class="headline thumb">EVERY TAP IS A SCREEN TEST</h2>
+  <p class="section-sub">PLAYER 1001 isn't a companion app. It's the world's largest open audition, running 24/7 inside the world's biggest show.</p>
+
+  <ol class="ladder">
+    <li class="ladder-step reveal">
+      <span class="step-num mono">01</span>
+      <h3>PLAY</h3>
+      <p>Every premiere is playable from any phone. No console, no headset, no application form.</p>
+      <p class="step-stat mono">4,200,000 players · Season 1</p>
+    </li>
+    <li class="ladder-arrow" aria-hidden="true">→</li>
+    <li class="ladder-step reveal">
+      <span class="step-num mono">02</span>
+      <h3>QUALIFY</h3>
+      <p>Seasonal ladders sort players into Bronze, Silver and Gold by percentile. Consistency beats luck.</p>
+      <p class="step-stat mono">Top 10% reach Gold</p>
+    </li>
+    <li class="ladder-arrow" aria-hidden="true">→</li>
+    <li class="ladder-step ladder-golden reveal">
+      <span class="step-num mono">03</span>
+      <h3>GOLDEN TICKET</h3>
+      <p>The top 0.1% each season mint a verified Golden Ticket. It's not a prize — it's an audition pass.</p>
+      <p class="step-stat mono">4,200 tickets minted</p>
+    </li>
+    <li class="ladder-arrow" aria-hidden="true">→</li>
+    <li class="ladder-step reveal">
+      <span class="step-num mono">04</span>
+      <h3>CAST</h3>
+      <p>Ticket holders enter the verified casting pool for the next filmed video. The show recruits from the game.</p>
+      <p class="step-stat mono">100 flown to set</p>
+    </li>
+  </ol>
+  <p class="ladder-footline mono reveal">Season 1: 4.2M players → 4,200 Golden Tickets → 100 on set</p>
+</section>
+
+<div class="bolt-divider" aria-hidden="true"><svg viewBox="0 0 60 90"><path d="M38 2 14 50h14L22 88 48 36H32z"/></svg></div>
+
+<!-- ════════════════ SYNC PLAY · THE CROWD DECIDES ════════════════ -->
+<section class="section" id="sync">
+  <p class="kicker">SYNC PLAY</p>
+  <h2 class="headline thumb">THE CROWD DECIDES</h2>
+  <p class="section-sub">Premieres fire 10-second decision windows, synced to the video for every player on Earth. Miss the window, live with the result.</p>
+
+  <div class="sync-grid">
+    <div class="premiere-timeline reveal" aria-label="Mock premiere timeline">
+      <p class="tl-head mono">PREMIERE TIMELINE · 22:14</p>
+      <ul>
+        <li><span class="tl-time mono">0:00</span><div><strong>PREMIERE GOES LIVE</strong><span>2.8M players shard into lobbies and clock-sync.</span></div></li>
+        <li><span class="tl-time mono">4:32</span><div><strong>GLASS BRIDGE</strong><span>Pick your panel. 10-second window.</span></div></li>
+        <li class="tl-hot"><span class="tl-time mono">11:07</span><div><strong>VAULT VOTE</strong><span>The crowd picks which vault blows. ⟶ try it</span></div></li>
+        <li><span class="tl-time mono">19:50</span><div><strong>SPLIT OR STEAL</strong><span>Every bracket ends here.</span></div></li>
+        <li><span class="tl-time mono">22:14</span><div><strong>POT SETTLES</strong><span>Unclaimed money rolls to the next premiere.</span></div></li>
+      </ul>
+    </div>
+
+    <!-- VAULT VOTE demo -->
+    <div class="vote-panel reveal" id="votePanel">
+      <div class="vote-head">
+        <span class="chip chip-live"><span class="live-dot"></span>LIVE</span>
+        <span class="mono vote-votes"><span class="odometer" id="voteOdo"></span> VOTES</span>
+      </div>
+      <p class="vote-title" id="voteTitle">$500,000 IS IN ONE OF THESE VAULTS</p>
+      <p class="vote-sub" id="voteSub">The crowd picks which one gets blown up.</p>
+
+      <div class="vote-ring-wrap">
+        <div class="vote-ring" id="voteRing"><span class="mono" id="voteRingNum">15</span></div>
+      </div>
+
+      <div class="vote-buttons">
+        <button class="vote-btn" id="voteA" data-side="A">VAULT A</button>
+        <button class="vote-btn" id="voteB" data-side="B">VAULT B</button>
+      </div>
+
+      <div class="tally"><div class="tally-a" id="tallyA"></div></div>
+      <div class="tally-labels mono"><span id="tallyPctA">50%</span><span id="tallyPctB">50%</span></div>
+
+      <p class="vote-toast mono" id="voteToast" role="status" hidden></p>
+      <p class="vote-streak mono" id="voteStreak" hidden></p>
+
+      <!-- reveal overlay -->
+      <div class="vote-reveal" id="voteReveal" hidden>
+        <div class="vault-doors" id="vaultDoors" hidden>
+          <div class="vault-interior"><span class="mono" id="payoutOdo"></span></div>
+          <div class="vault-door door-l"><span></span></div>
+          <div class="vault-door door-r"><span></span></div>
+        </div>
+        <p class="reveal-outcome" id="revealOutcome" role="status"></p>
+        <p class="reveal-stamp" id="revealStamp">THE CROWD DECIDED</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mode-cards">
+    <div class="mode-card reveal">
+      <svg class="mode-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+      <h3>LAST TO LEAVE THE APP</h3>
+      <p>Check in every 6 hours or you're out. Buyout offers escalate daily — every taken deal feeds the survivor pot.</p>
+    </div>
+    <div class="mode-card reveal">
+      <svg class="mode-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm8 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM2 20c0-3 3-5 6-5s6 2 6 5v1H2Zm12.5 1v-1c0-1.6-.6-3-1.6-4 .9-.6 2-1 3.1-1 3 0 6 2 6 5v1Z"/></svg>
+      <h3>SQUAD SURVIVAL</h3>
+      <p>Drafted with 9 strangers. 3 shared lifelines. One quitter costs everyone — pick who you trust.</p>
+    </div>
+    <div class="mode-card reveal">
+      <svg class="mode-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7Zm0 4.2 3.5 1.7-3.5 1.7-3.5-1.7ZM7 11.5l4 2v4.6c-2.4-.7-4-2.7-4-5.3Zm10 1.3c0 2.6-1.6 4.6-4 5.3v-4.6l4-2Z"/></svg>
+      <h3>SPLIT OR STEAL</h3>
+      <p>Every bracket's endgame. Steal-rates become next week's thumbnail — the game writes the show.</p>
+    </div>
+  </div>
+</section>
+
+<div class="bolt-divider" aria-hidden="true"><svg viewBox="0 0 60 90"><path d="M38 2 14 50h14L22 88 48 36H32z"/></svg></div>
+
+<!-- ════════════════ BEAST VISION ════════════════ -->
+<section class="section" id="vision">
+  <p class="kicker">BEAST VISION</p>
+  <h2 class="headline thumb">EARN THE SEAT</h2>
+  <p class="section-sub">Immersion is a reward tier, never a gate. Every mechanic plays identically on a flat screen — VR only changes how you <em>witness</em> what you already earned.</p>
+
+  <div class="pano-wrap reveal" id="panoWrap">
+    <div class="pano-cell">
+      <div class="pano-stage" id="panoStage">
+        <!-- far layer -->
+        <svg class="pano-layer" style="--rate:-8" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#05050c"/><stop offset=".7" stop-color="#0d0d1e"/><stop offset="1" stop-color="#141430"/>
+            </linearGradient>
+            <radialGradient id="beam" cx=".5" cy="0" r="1">
+              <stop offset="0" stop-color="#1F6FFF" stop-opacity=".35"/><stop offset="1" stop-color="#1F6FFF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="500" fill="url(#sky)"/>
+          <polygon points="200,0 80,500 320,500" fill="url(#beam)"/>
+          <polygon points="700,0 580,500 820,500" fill="url(#beam)"/>
+          <polygon points="1250,0 1130,500 1370,500" fill="url(#beam)"/>
+          <g fill="#1a1a2e">
+            <rect x="0" y="30" width="1600" height="14"/>
+            <rect x="120" y="30" width="10" height="90"/><rect x="420" y="30" width="10" height="70"/>
+            <rect x="760" y="30" width="10" height="95"/><rect x="1080" y="30" width="10" height="70"/>
+            <rect x="1420" y="30" width="10" height="90"/>
+          </g>
+          <g>
+            <circle cx="125" cy="128" r="12" fill="#FFC61A" opacity=".85"/>
+            <circle cx="765" cy="132" r="12" fill="#00A2FF" opacity=".9"/>
+            <circle cx="1425" cy="128" r="12" fill="#FFC61A" opacity=".85"/>
+          </g>
+        </svg>
+        <!-- mid layer: jumbotron + vault -->
+        <svg class="pano-layer" style="--rate:-18" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="jumboGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#00A2FF"/><stop offset="1" stop-color="#FFC61A"/>
+            </linearGradient>
+          </defs>
+          <!-- jumbotron -->
+          <g transform="translate(560,90)">
+            <rect x="-14" y="-14" width="508" height="240" rx="18" fill="#1a1a2e"/>
+            <rect x="0" y="0" width="480" height="212" rx="10" fill="#05050c" stroke="url(#jumboGlow)" stroke-width="4"/>
+            <text class="jumbo-text" x="240" y="96" text-anchor="middle" fill="#FFC61A" font-size="44" font-weight="900" font-family="ui-monospace,monospace">@couch_champ</text>
+            <text x="240" y="150" text-anchor="middle" fill="#F5F7FF" font-size="24" font-weight="700" font-family="ui-monospace,monospace" opacity=".85">IS IN THE BLEACHERS</text>
+            <rect x="0" y="0" width="480" height="212" rx="10" fill="url(#jumboGlow)" opacity=".06"/>
+          </g>
+          <!-- vault -->
+          <g transform="translate(150,240)">
+            <rect x="0" y="0" width="220" height="220" rx="16" fill="#1a1a2e"/>
+            <circle cx="110" cy="110" r="78" fill="#12121f" stroke="#2e2e4a" stroke-width="10"/>
+            <circle cx="110" cy="110" r="26" fill="none" stroke="#FFC61A" stroke-width="8"/>
+            <rect x="102" y="52" width="16" height="40" fill="#2e2e4a"/><rect x="102" y="128" width="16" height="40" fill="#2e2e4a"/>
+            <rect x="52" y="102" width="40" height="16" fill="#2e2e4a"/><rect x="128" y="102" width="40" height="16" fill="#2e2e4a"/>
+          </g>
+          <!-- money pallets -->
+          <g fill="#1a1a2e">
+            <rect x="1180" y="330" width="150" height="130" rx="8"/>
+            <rect x="1350" y="370" width="120" height="90" rx="8"/>
+          </g>
+          <g fill="#FFC61A" opacity=".3">
+            <rect x="1195" y="345" width="120" height="12" rx="3"/><rect x="1195" y="365" width="120" height="12" rx="3"/>
+            <rect x="1365" y="385" width="90" height="10" rx="3"/>
+          </g>
+        </svg>
+        <!-- near layer: crowd silhouette -->
+        <svg class="pano-layer" style="--rate:-32" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="#07070f">
+            <path d="M0 500V446c40-18 70 8 110-6s70 6 112-4 66 8 108-2 72 6 112-6 68 8 110-2 70 6 112-6 66 10 108 0 72 6 112-4 68 8 110-4 70 8 112-2 66 6 108-4 72 10 112-2 70 6 112-4 40 12 72 6V500Z"/>
+            <ellipse cx="90" cy="452" rx="26" ry="22"/><ellipse cx="230" cy="446" rx="24" ry="20"/>
+            <ellipse cx="380" cy="454" rx="27" ry="22"/><ellipse cx="540" cy="446" rx="23" ry="20"/>
+            <ellipse cx="700" cy="452" rx="26" ry="22"/><ellipse cx="860" cy="444" rx="24" ry="21"/>
+            <ellipse cx="1020" cy="452" rx="27" ry="22"/><ellipse cx="1180" cy="446" rx="23" ry="20"/>
+            <ellipse cx="1340" cy="452" rx="26" ry="22"/><ellipse cx="1500" cy="446" rx="24" ry="20"/>
+          </g>
+        </svg>
+        <div class="bleachers" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="pano-ui">
+      <span class="chip pano-chip">POD 4 — VAULT CAM · CONTESTANT POV</span>
+      <span class="chip chip-live pano-chip-live"><span class="live-dot"></span>IN THE BLEACHERS: <span class="mono" id="bleacherCount">1,204,391</span></span>
+      <p class="pano-hint" id="panoHint">DRAG TO LOOK AROUND</p>
+      <p class="jumbo-sting" id="jumboSting" hidden>⚡ YOU'RE ON THE JUMBOTRON ⚡</p>
+    </div>
+  </div>
+
+  <div class="pano-controls">
+    <form class="handle-claim" id="handleForm">
+      <label class="mono" for="handleInput">CLAIM YOUR JUMBOTRON HANDLE</label>
+      <div class="handle-row">
+        <input id="handleInput" type="text" maxlength="20" placeholder="@your_handle" autocomplete="off">
+        <button class="btn-primary" type="submit">PUT ME ON SET</button>
+      </div>
+    </form>
+    <div class="stereo-box">
+      <button class="btn-ghost" id="stereoBtn" aria-pressed="false">HEADSET? STEP INSIDE</button>
+      <button class="btn-ghost" id="gyroBtn" hidden>USE GYRO</button>
+      <p class="stereo-note mono">works with Cardboard → 3D-printed DIY rigs · free STLs</p>
+    </div>
+  </div>
+
+  <div class="builder-note reveal">
+    <svg class="headset-art" viewBox="0 0 200 110" aria-hidden="true">
+      <g fill="none" stroke="#0A2757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="30" y="30" width="140" height="60" rx="18"/>
+        <circle cx="72" cy="60" r="16"/><circle cx="128" cy="60" r="16"/>
+        <path d="M30 52h-14a8 8 0 0 0 0 16h14"/><path d="M170 52h14a8 8 0 0 1 0 16h-14"/>
+        <path d="M86 92c4 6 24 6 28 0"/>
+        <path d="M96 30v-8h8v8" stroke="#00A2FF"/>
+        <circle cx="150" cy="42" r="4" stroke="#FFC61A" fill="#FFC61A"/>
+      </g>
+    </svg>
+    <div>
+      <p class="kicker">BUILDER'S NOTE</p>
+      <p>I 3D-print my own VR headsets — Fusion 360, a bedroom workshop, a lot of failed prints. That's exactly why Beast Vision doesn't require one. The best VR feature works on a $40 phone, upgrades with a $10 Cardboard, and scales to a rig you print yourself.</p>
+      <p class="sig mono">— Om Singhal</p>
+    </div>
+  </div>
+</section>
+
+<div class="bolt-divider" aria-hidden="true"><svg viewBox="0 0 60 90"><path d="M38 2 14 50h14L22 88 48 36H32z"/></svg></div>
+
+<!-- Engineers: the sharded-lobby / clock-sync / anti-cheat architecture
+     write-up used to live here as a diagram. It moved out of the UI on
+     purpose — fans don't care about median clock offsets. You clearly do,
+     though, so: every "live" system on this page is one vanilla-JS state
+     machine in app.js. No frameworks, no external requests. Enjoy. -->
+
+<!-- ════════════════ PRODUCER MATH ════════════════ -->
+<section class="section" id="math">
+  <p class="kicker">WHY THIS WORKS</p>
+  <h2 class="headline thumb">THE PRODUCER MATH</h2>
+
+  <div class="math-grid">
+    <div class="math-card reveal">
+      <span class="math-num mono" data-count="100" data-suffix="%">0%</span>
+      <p><strong>Premiere concurrency.</strong> Every fan has stakes in minute 22, not just minute 1. Retention is a game rule.</p>
+    </div>
+    <div class="math-card reveal">
+      <span class="math-num mono" data-count="4" data-suffix="×/day">0×/day</span>
+      <p><strong>Check-in loop.</strong> Last To Leave The App means daily-active by design, not by push notification.</p>
+    </div>
+    <div class="math-card reveal">
+      <span class="math-num mono" data-count="4200000" data-abbrev="4.2M">0</span>
+      <p><strong>Screen tests per season.</strong> The casting pipeline runs itself — the top 0.1% arrive pre-vetted, on camera, under pressure.</p>
+    </div>
+    <div class="math-card reveal">
+      <span class="math-num mono" data-count="38" data-suffix="%">0%</span>
+      <p><strong>Of finalists steal.</strong> That stat alone is a thumbnail. The game writes next week's video.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="footer">
+  <p class="footer-golden mono" id="footerGolden" hidden></p>
+  <p class="footer-pitch">Every mechanic on this page is real and tuned — the ladder, the buyouts, the votes, the 360° seat.<br><strong>One HTML file, zero dependencies. View source — it's all there.</strong></p>
+  <p class="footer-sig">— Om Singhal · designed &amp; built solo, Aug 2026</p>
+  <p class="footer-links">
+    <a href="mailto:wengsinghal@gmail.com">EMAIL</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/om-singhal-928745265">LINKEDIN</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/Om-singhaI">GITHUB</a>
+    <span aria-hidden="true">·</span>
+    <a href="#hero">RUN IT BACK ↑</a>
+  </p>
+  <p class="disclaimer">PLAYER 1001 is an unofficial, fan-made concept by Om Singhal. It is not affiliated with, endorsed by, or connected to MrBeast, Beast Industries, or Feastables. All names are used only to describe the concept. Every statistic, counter and "live" event on this page is simulated in your browser — nothing is real, including the money. Sorry about the money.</p>
+</footer>
+
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
